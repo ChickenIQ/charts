@@ -1,5 +1,5 @@
 image:
-  tag: "latest@sha256:cbcbf3b35f44dde5a23dfff3d7c3b48d41d769bdf56e603e71bc4b6afe857438"
+  tag: "latest@sha256:3fb803bcd17be78efe97f90e5ec52a04c87f0a24ff1e5fcc328800e7cc8dbd11"
   repository: ghcr.io/regularrabbit05/clipcord
   pullPolicy: "IfNotPresent"
 
