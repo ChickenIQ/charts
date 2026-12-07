@@ -5,7 +5,7 @@ image:
 
 models:
   image:
-    tag: latest@sha256:127ea720168273568b59e8cb8d1cab229ec625423787141339962991fe93153a
+    tag: latest@sha256:81cbd8130ad491906eca5bcb4b154333a42dd3fac6990d939056173ca214a99a
     repository: ghcr.io/regularrabbit05/clipcord-voicemodel
     pullPolicy: IfNotPresent
   mountPath: /models
