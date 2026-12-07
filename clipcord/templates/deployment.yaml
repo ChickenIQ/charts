@@ -73,6 +73,11 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            {{- if .Values.models.image.repository }}
+            - name: models
+              mountPath: {{ .Values.models.mountPath }}
+              readOnly: true
+            {{- end }}
           {{- with .Values.resources }}
           resources:
             {{- toYaml . | nindent 12 }}
@@ -80,6 +85,16 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+        {{- with .Values.models.image }}
+        {{- if .repository }}
+        - name: models
+          image:
+            reference: "{{ .repository }}:{{ .tag | default "latest" }}"
+            {{- with .pullPolicy }}
+            pullPolicy: {{ . }}
+            {{- end }}
+        {{- end }}
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

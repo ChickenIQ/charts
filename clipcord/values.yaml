@@ -1,7 +1,14 @@
 image:
   tag: "latest@sha256:62f8c56a815d62f6378c93333ed6b1dbfe97ba336a16928becdb4c40b6f119bb"
   repository: ghcr.io/regularrabbit05/clipcord
-  pullPolicy: "IfNotPresent"
+  pullPolicy: IfNotPresent
+
+models:
+  image:
+    tag: ""
+    repository: ""
+    pullPolicy: IfNotPresent
+  mountPath: /models
 
 auth:
   existingSecret: ""
