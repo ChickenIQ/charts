@@ -6,7 +6,7 @@ image:
 models:
   image:
     tag: latest@sha256:dd1ac87de48527be25fe4f706805972cb594525e7fe0f990a8f714289bb4fe0a
-    repository: ghcr.io/regularrabbit05/clipcord-voicemodel
+    repository: ghcr.io/vibeshit/chickenclip-activation-words
     pullPolicy: IfNotPresent
   mountPath: /models
 
