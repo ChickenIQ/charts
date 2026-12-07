@@ -43,21 +43,29 @@ spec:
               value: {{ required "app.channel is required" .Values.app.channel | quote }}
             - name: BOT_WORD
               value: {{ required "app.word is required" .Values.app.word | quote }}
-            {{- with .Values.app.clipLen }}
+            {{- with .Values.app.clipLen | toString }}
             - name: BOT_CLIP_LEN
               value: {{ . | quote }}
             {{- end }}
-            {{- with .Values.app.thrLen }}
+            {{- with .Values.app.thrLen | toString }}
             - name: BOT_THR_LEN
               value: {{ . | quote }}
             {{- end }}
-            {{- with .Values.app.aftLen }}
+            {{- with .Values.app.aftLen | toString }}
             - name: BOT_AFT_LEN
               value: {{ . | quote }}
             {{- end }}
-            {{- with .Values.app.maxVolume }}
+            {{- with .Values.app.maxVolume | toString }}
             - name: BOT_MAX_VOLUME
               value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.app.soundboard | toString }}
+            - name: BOT_SOUNDBOARD
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if .Values.models.image.repository }}
+            - name: BOT_MODEL_DIR
+              value: {{ .Values.models.mountPath | quote }}
             {{- end }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
