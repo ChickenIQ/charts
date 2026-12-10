@@ -5,7 +5,7 @@ image:
 
 models:
   image:
-    tag: latest@sha256:65c7320dbffcde26027a9d646a2788ba6aefde274d70b1fd0909cc0809da10a7
+    tag: latest@sha256:d987573850e6f696303aeca4b656835de540d0c171e3faa9ce1a05b0a1e1266e
     repository: ghcr.io/vibeshit/chickenclip-activation-words
     pullPolicy: IfNotPresent
   mountPath: /models
